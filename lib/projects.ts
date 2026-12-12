@@ -42,7 +42,7 @@ export const projects: Project[] = [
     status: "live",
     kind: { es: "App Android", en: "Android app" },
     summary: {
-      es: "Recetas de cócteles por nombre o por los ingredientes que tenés a mano, con tus favoritas guardadas.",
+      es: "Recetas de cócteles por nombre o por los ingredientes que tienes a mano, con tus favoritas guardadas.",
       en: "Cocktail recipes by name or by the ingredients you already have, with your favorites saved.",
     },
     links: [

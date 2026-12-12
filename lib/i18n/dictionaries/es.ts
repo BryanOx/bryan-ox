@@ -24,7 +24,7 @@ export const es = {
     title: "Software de punta a punta, desde Uruguay.",
     role: "Desarrollador fullstack.",
     stackLabel: "Stack",
-    contactCta: "Escribime",
+    contactCta: "Escríbeme",
     githubCta: "GitHub",
   },
   console: {
