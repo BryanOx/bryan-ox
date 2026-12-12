@@ -13,6 +13,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
   const items: NavItem[] = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/projects`, label: dict.nav.projects },
+    { href: `/${locale}/contact`, label: dict.nav.contact },
   ];
 
   return (

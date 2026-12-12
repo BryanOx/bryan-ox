@@ -11,6 +11,7 @@ export const en = {
     label: "Main navigation",
     home: "Home",
     projects: "Projects",
+    contact: "Contact",
   },
   languageSwitcher: {
     label: "Language",
@@ -55,6 +56,33 @@ export const en = {
       website: "Website",
       visit: "Visit",
       privacy: "Privacy policy",
+    },
+  },
+  contact: {
+    heading: "Contact",
+    intro:
+      "Have a project, an offer or a question? Send me a message and I will get back to you soon.",
+    fields: {
+      name: { label: "Name", placeholder: "Your name" },
+      email: { label: "Email", placeholder: "you@email.com" },
+      message: { label: "Message", placeholder: "Tell me how I can help" },
+    },
+    fieldErrors: {
+      required: "This field is required.",
+      tooShort: "Must be at least {min} characters.",
+      tooLong: "Must be at most {max} characters.",
+      invalid: "Enter a valid email address.",
+    },
+    errors: {
+      unavailable:
+        "The contact form is unavailable right now. You can reach me on GitHub.",
+      sendFailed: "The message could not be sent. Please try again in a few minutes.",
+    },
+    submit: "Send message",
+    submitting: "Sending…",
+    success: {
+      title: "Message sent!",
+      description: "Thanks for reaching out. I will reply as soon as I can.",
     },
   },
   footer: {

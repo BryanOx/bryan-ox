@@ -11,6 +11,7 @@ export const es = {
     label: "Navegación principal",
     home: "Inicio",
     projects: "Proyectos",
+    contact: "Contacto",
   },
   languageSwitcher: {
     label: "Idioma",
@@ -55,6 +56,33 @@ export const es = {
       website: "Sitio web",
       visit: "Visitar",
       privacy: "Política de privacidad",
+    },
+  },
+  contact: {
+    heading: "Contacto",
+    intro:
+      "¿Tienes un proyecto, una propuesta o una pregunta? Escríbeme y te respondo a la brevedad.",
+    fields: {
+      name: { label: "Nombre", placeholder: "Tu nombre" },
+      email: { label: "Email", placeholder: "tu@email.com" },
+      message: { label: "Mensaje", placeholder: "Cuéntame en qué puedo ayudarte" },
+    },
+    fieldErrors: {
+      required: "Este campo es obligatorio.",
+      tooShort: "Debe tener al menos {min} caracteres.",
+      tooLong: "Debe tener como máximo {max} caracteres.",
+      invalid: "Ingresa un email válido.",
+    },
+    errors: {
+      unavailable:
+        "El formulario no está disponible en este momento. Puedes escribirme por GitHub.",
+      sendFailed: "No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.",
+    },
+    submit: "Enviar mensaje",
+    submitting: "Enviando…",
+    success: {
+      title: "¡Mensaje enviado!",
+      description: "Gracias por escribir. Te responderé lo antes posible.",
     },
   },
   footer: {

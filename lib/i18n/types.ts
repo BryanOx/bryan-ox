@@ -8,6 +8,7 @@ export interface Dictionary {
     label: string;
     home: string;
     projects: string;
+    contact: string;
   };
   languageSwitcher: {
     label: string;
@@ -42,6 +43,19 @@ export interface Dictionary {
       visit: string;
       privacy: string;
     };
+  };
+  contact: {
+    heading: string;
+    intro: string;
+    fields: Record<
+      "name" | "email" | "message",
+      { label: string; placeholder: string }
+    >;
+    fieldErrors: Record<"required" | "tooShort" | "tooLong" | "invalid", string>;
+    errors: { unavailable: string; sendFailed: string };
+    submit: string;
+    submitting: string;
+    success: { title: string; description: string };
   };
   footer: {
     builtWith: string;
