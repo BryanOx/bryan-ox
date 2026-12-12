@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { GitHubIcon } from "@/components/icons";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { localizedAlternates } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export async function generateMetadata({
@@ -12,7 +13,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return { title: dict.contact.heading, description: dict.contact.intro };
+  return {
+    title: dict.contact.heading,
+    description: dict.contact.intro,
+    alternates: localizedAlternates(locale, "/contact"),
+  };
 }
 
 export default async function ContactPage({

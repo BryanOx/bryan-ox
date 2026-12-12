@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/project-card";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { localizedAlternates } from "@/lib/seo";
 import { projects } from "@/lib/projects";
 
 export async function generateMetadata({
@@ -11,7 +12,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return { title: dict.projects.heading, description: dict.projects.intro };
+  return {
+    title: dict.projects.heading,
+    description: dict.projects.intro,
+    alternates: localizedAlternates(locale, "/projects"),
+  };
 }
 
 export default async function ProjectsPage({

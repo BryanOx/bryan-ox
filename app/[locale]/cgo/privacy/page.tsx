@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getCgoPrivacyHtml } from "@/lib/legal";
+import { localizedAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,6 +14,7 @@ export async function generateMetadata({
   return {
     title: dict.cgoPrivacy.title,
     description: dict.cgoPrivacy.description,
+    alternates: localizedAlternates(locale, "/cgo/privacy"),
   };
 }
 

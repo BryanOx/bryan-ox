@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bryan Oxley · Portfolio
 
-## Getting Started
+Bilingual (Spanish / English) personal portfolio built with Next.js 16 (App Router, Cache Components), React 19 and Tailwind CSS 4. It also hosts legal pages for apps, such as the privacy policy for CGO.
 
-First, run the development server:
+## Features
+
+- `/es` and `/en` routes under `app/[locale]`. Spanish is the default. Visitors are redirected from `/` by `proxy.ts`, based on their `Accept-Language` header.
+- Typed dictionaries in `lib/i18n/`. There is no i18n library.
+- Home (hero, about, stack), projects (`lib/projects.ts`) and contact pages.
+- A contact form that uses a Server Action and Nodemailer over Gmail SMTP, with server-side validation and a honeypot field.
+- A CGO privacy policy at `/[locale]/cgo/privacy`. It is rendered from `content/legal/cgo/*.md` at build time.
+- Metadata for each locale, with `hreflang` alternates, OpenGraph, `sitemap.xml` and `robots.txt`.
+
+## Getting started
+
+Requirements: Node.js 20.9 or newer, and npm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # works without any env vars
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file in the project root. Never commit it, because `.env*` is git-ignored.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Public base URL for metadata, sitemap.xml and robots.txt.
+# Optional on Vercel (falls back to the production domain).
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
-## Learn More
+# Gmail account that sends the contact form emails.
+SMTP_USER=your-account@gmail.com
+# Gmail App Password (16 characters). Never commit it.
+SMTP_PASS=abcdabcdabcdabcd
+# Inbox that receives the messages. Defaults to SMTP_USER when empty.
+CONTACT_TO=your-account@gmail.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Required | Purpose |
+|----------|----------|---------|
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical base URL. Falls back to `VERCEL_PROJECT_PRODUCTION_URL`, then to `http://localhost:3000`. |
+| `SMTP_USER` | For the contact form | Gmail address used to authenticate and send. |
+| `SMTP_PASS` | For the contact form | Gmail App Password, not your normal password. |
+| `CONTACT_TO` | No | Destination inbox. Defaults to `SMTP_USER`. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If `SMTP_USER` or `SMTP_PASS` is missing, the site still builds and runs. The form then shows a localized "unavailable" message, and nothing is sent.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Creating a Gmail App Password
 
-## Deploy on Vercel
+1. Turn on **2-Step Verification** for the Google account: <https://myaccount.google.com/security>.
+2. Open **App passwords**: <https://myaccount.google.com/apppasswords>.
+3. Enter a name (for example, `portfolio`) and click **Create**.
+4. Copy the 16-character password (without spaces) into `SMTP_PASS`.
+5. To revoke access later, delete the App Password from the same page.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Gmail always sends from the authenticated account. The visitor's address is set as `Reply-To`, so replying from your inbox answers them directly.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying on Vercel
+
+1. Push the repository to GitHub and import it at <https://vercel.com/new>. The framework is detected automatically.
+2. In **Settings → Environment Variables**, add `SMTP_USER`, `SMTP_PASS` and `CONTACT_TO`. If you use a custom domain, also add `NEXT_PUBLIC_SITE_URL`.
+3. Deploy. If you change environment variables later, redeploy so they take effect.
+
+## Project structure
+
+```text
+app/
+  [locale]/            # root layout, pages (home, projects, contact, cgo/privacy)
+  global-not-found.tsx # 404 for URLs that match no route
+  sitemap.ts, robots.ts
+components/            # header, footer, language switcher, cards, contact form
+content/legal/cgo/     # privacy policy markdown (en / es)
+lib/
+  i18n/                # locale config, Accept-Language negotiation, dictionaries
+  contact/             # validation and Gmail mailer
+  projects.ts, seo.ts, site.ts, legal.ts
+proxy.ts               # locale redirect (Next.js 16 replacement for middleware)
+```
+
+## Updating content
+
+- **Copy:** edit `lib/i18n/dictionaries/es.ts` and `en.ts`. Both must satisfy the `Dictionary` type.
+- **Projects:** edit `lib/projects.ts`.
+- **CGO privacy policy:** replace the files in `content/legal/cgo/`. The source of truth is the CGO repository (`docs/legal/`).

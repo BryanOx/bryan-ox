@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { fontVariables } from "@/lib/fonts";
 import { hasLocale, locales, localeTags } from "@/lib/i18n/config";
+import { site } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 export function generateStaticParams() {
@@ -19,11 +20,29 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
 
   return {
+    metadataBase: new URL(site.url),
     title: {
       default: dict.meta.title,
-      template: `%s · Bryan Oxley`,
+      template: `%s · ${site.name}`,
     },
     description: dict.meta.description,
+    authors: [{ name: site.name, url: site.githubUrl }],
+    creator: site.name,
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      locale: localeTags[locale].replace("-", "_"),
+      alternateLocale: locales
+        .filter((l) => l !== locale)
+        .map((l) => localeTags[l].replace("-", "_")),
+    },
+    twitter: {
+      card: "summary",
+      title: dict.meta.title,
+      description: dict.meta.description,
+    },
   };
 }
 

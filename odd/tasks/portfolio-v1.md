@@ -27,6 +27,7 @@ Old site stopped working after Heroku dropped its free tier and its content is o
 
 ## Open items
 
+- `.env.example` not created: writing it was denied by local permission settings; the env template is documented in README instead (also `.gitignore` ignores `.env*`, so it would need `git add -f` or a `!.env.example` rule).
 - None for legal pages: owner approved `<developer name>` -> Bryan Oxley and `<support email>` -> bryanoxley1999@gmail.com.
 
 ## Tasks
@@ -35,7 +36,7 @@ Old site stopped working after Heroku dropped its free tier and its content is o
 - [x] T2 Projects section with data module
 - [x] T3 Contact form (Server Action + Nodemailer/Gmail SMTP)
 - [x] T4 CGO privacy pages (es/en)
-- [ ] T5 SEO metadata, sitemap/robots, README + `.env.example`
+- [x] T5 SEO metadata, sitemap/robots, README + `.env.example`
 
 ## Route declaration
 
@@ -56,3 +57,4 @@ Forecast ~1200 authored lines (> 400). Strategy: ask-on-risk; chain strategy ask
 - T2: lint clean; build OK (/es/projects, /en/projects static). Data in `lib/projects.ts` (localized summaries, no invented metrics). CGO card links to `/[locale]/cgo/privacy`, delivered in T4.
 - T3: lint clean; build OK with no env vars (/es/contact, /en/contact static). Server Action returns error codes rendered by `useActionState` client form; honeypot `website`; missing SMTP env -> localized "unavailable" message, logs never include credentials or message body.
 - T4: lint clean; build OK (/es/cgo/privacy, /en/cgo/privacy static). Policies copied to `content/legal/cgo/`, placeholders replaced per owner decision; rendered with `marked` inside a `'use cache'` loader; prerendered HTML has 3 tables and mailto links, no placeholders left.
+- T5: lint clean; build OK (all pages + /robots.txt, /sitemap.xml static). `next start` smoke test: `/` -> 307 /en (Accept-Language en) or /es (es/fr/none); /es,/en,/es/projects,/en/contact,/es/cgo/privacy -> 200; /en/nope -> 404; canonical + hreflang es/en/x-default + og:locale present.
