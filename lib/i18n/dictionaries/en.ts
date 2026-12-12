@@ -1,0 +1,53 @@
+import type { Dictionary } from "../types";
+
+export const en = {
+  meta: {
+    title: "Bryan Oxley · Fullstack developer",
+    description:
+      "Portfolio of Bryan Oxley, a fullstack developer from Uruguay. TypeScript across the stack: Node.js, React, Next.js and React Native, with a strong Python background.",
+  },
+  skipToContent: "Skip to content",
+  nav: {
+    label: "Main navigation",
+    home: "Home",
+  },
+  languageSwitcher: {
+    label: "Language",
+  },
+  hero: {
+    eyebrow: "Fullstack developer · Uruguay",
+    greeting: "Hi, I'm Bryan Oxley.",
+    title: "I build web and mobile products, from idea to production.",
+    intro:
+      "I work with TypeScript across the whole stack — Node.js, React, Next.js and React Native — backed by a strong Python foundation. I care about clear code, polished interfaces, and shipping things people actually use.",
+    primaryCta: "See projects",
+    secondaryCta: "GitHub",
+  },
+  about: {
+    heading: "About me",
+    paragraphs: [
+      "I'm a fullstack developer based in Uruguay. I started out with Python and today I mostly work with TypeScript: Node.js on the backend, React and Next.js on the frontend, and React Native for mobile.",
+      "I get involved in the whole cycle: solution design, data modeling, APIs, UI and deployment. Besides my own products, I build for clients, such as online stores developed end to end.",
+    ],
+  },
+  stack: {
+    heading: "Stack",
+    intro: "The tools I work with every day.",
+    groups: [
+      { title: "Languages", items: ["TypeScript", "JavaScript", "Python"] },
+      { title: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
+      { title: "Mobile", items: ["React Native"] },
+      { title: "Backend", items: ["Node.js", "Django", "REST APIs"] },
+      { title: "Tooling", items: ["Git", "Vercel", "Godot"] },
+    ],
+  },
+  footer: {
+    builtWith: "Built with Next.js and Tailwind CSS.",
+    github: "GitHub",
+  },
+  notFound: {
+    title: "Page not found",
+    description: "The page you are looking for does not exist or was moved.",
+    backHome: "Back to home",
+  },
+} satisfies Dictionary;

@@ -1,0 +1,55 @@
+# Feature: portfolio-v1
+
+Locator: `odd/tasks/portfolio-v1.md` · Engram mirror: `odd/portfolio-v1/tasks`
+Branch: `feat/portfolio-v1`
+
+## Objective
+
+Replace the dead 2021 Django/Heroku portfolio (BryanOx/PortafoliosBryan) with a modern bilingual (es/en) Next.js 16 portfolio deployed on Vercel.
+
+## Problem / Why
+
+Old site stopped working after Heroku dropped its free tier and its content is outdated ("Junior, Python, Bootstrap"). Also needs to host legal pages (privacy policies) for apps like CGO.
+
+## Scope
+
+- Bilingual routes `/es` and `/en` (Spanish default), locale detection.
+- Home: hero, about (fullstack dev, TypeScript-first, solid Python background), stack.
+- Projects: PreviApp (primary link: Google Play `https://play.google.com/store/apps/details?id=com.bryanox.previapp`, secondary web `https://previapp-web-eight.vercel.app`), Scheduler UY (`https://scheduler-uy.vercel.app`), PrintCost 3D (`https://printcost3d-puce.vercel.app`), KH Growshop client work (`https://khgrowshop.com`, client permission granted), CGO "coming soon" (Godot game).
+- Contact form: Server Action + Nodemailer over Gmail SMTP (App Password via env), validation, honeypot.
+- Legal: `/[locale]/cgo/privacy` rendered from CGO's `docs/legal/privacy-policy.md` / `.es.md`.
+
+## Constraints
+
+- Next 16.5.1 / React 19.3 / Tailwind 4 — read `node_modules/next/dist/docs/` before code.
+- No paid services. Secrets only via env (`.env.local`, `.env.example` documented).
+- English for code/UI copy keys; UI copy provided in both languages.
+
+## Open items
+
+- CGO privacy placeholders `<developer name>` / `<support email>` must be filled before publishing (pending user decision on public support email).
+
+## Tasks
+
+- [x] T1 i18n foundation, layout, design system, home page (hero/about/stack)
+- [ ] T2 Projects section with data module
+- [ ] T3 Contact form (Server Action + Nodemailer/Gmail SMTP)
+- [ ] T4 CGO privacy pages (es/en)
+- [ ] T5 SEO metadata, sitemap/robots, README + `.env.example`
+
+## Route declaration
+
+All tasks: delegated direct (writer trigger: 2+ non-trivial files per task).
+
+## Checks
+
+`npm run lint`, `npm run build`. No test runner in project → test-first exception; functional check via build + rendered routes.
+
+## Delivery
+
+Forecast ~1200 authored lines (> 400). Strategy: ask-on-risk; chain strategy asked before PR creation.
+
+## Progress / Evidence
+
+- RDD: off (global) → ordinary checks only.
+- T1: `npm run lint` clean; `npm run build` OK (routes /es, /en prerendered static; Proxy active). Root layout in `app/[locale]`, `generateStaticParams` required by Cache Components; `experimental.globalNotFound` + `app/global-not-found.tsx` for unmatched URLs.
