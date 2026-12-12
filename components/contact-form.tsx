@@ -15,7 +15,7 @@ import type { Dictionary } from "@/lib/i18n/types";
 const initialState: ContactState = { status: "idle" };
 
 const inputClass =
-  "mt-2 block w-full rounded-xl border border-border bg-surface px-4 py-3 text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none aria-[invalid=true]:border-danger";
+  "mt-2 block w-full rounded-lg border-2 border-transparent bg-chip px-4 py-3 text-foreground placeholder:text-placeholder focus-visible:border-focus focus-visible:outline-none aria-[invalid=true]:border-danger";
 
 type ContactLabels = Dictionary["contact"];
 
@@ -40,9 +40,11 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-success/30 bg-success/10 p-6"
+        className="rounded-[20px] border-2 border-success bg-panel p-6"
       >
-        <p className="font-medium text-foreground">{labels.success.title}</p>
+        <p className="font-display text-3xl font-black text-foreground">
+          {labels.success.title}
+        </p>
         <p className="mt-1 text-muted">{labels.success.description}</p>
       </div>
     );
@@ -95,7 +97,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
         };
         return (
           <div key={field.name}>
-            <label htmlFor={id} className="text-sm font-medium text-foreground">
+            <label htmlFor={id} className="text-sm font-semibold text-foreground">
               {labels.fields[field.name].label}
             </label>
             {field.type === "textarea" ? (
@@ -104,7 +106,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
               <input {...common} type={field.type} autoComplete={field.autoComplete} />
             )}
             {error ? (
-              <p id={errorId} className="mt-2 text-sm text-danger">
+              <p id={errorId} className="mt-2 text-sm font-medium text-danger">
                 {error}
               </p>
             ) : null}
@@ -116,7 +118,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
         {state.status === "error" && state.error !== "validation" ? (
           <p
             role="alert"
-            className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-foreground"
+            className="rounded-lg border-2 border-danger bg-chip px-4 py-3 text-sm text-foreground"
           >
             {state.error === "unavailable"
               ? labels.errors.unavailable
@@ -129,12 +131,12 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
         type="submit"
         disabled={pending}
         aria-disabled={pending}
-        className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-solid px-6 text-[15px] font-semibold text-on-solid hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? (
           <span
             aria-hidden="true"
-            className="size-4 animate-spin rounded-full border-2 border-background/40 border-t-background"
+            className="size-4 animate-spin rounded-full border-2 border-on-solid/40 border-t-on-solid motion-reduce:animate-none"
           />
         ) : null}
         {pending ? labels.submitting : labels.submit}

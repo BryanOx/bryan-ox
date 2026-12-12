@@ -6,7 +6,9 @@ Bilingual (Spanish / English) personal portfolio built with Next.js 16 (App Rout
 
 - `/es` and `/en` routes under `app/[locale]`. Spanish is the default. Visitors are redirected from `/` by `proxy.ts`, based on their `Accept-Language` header.
 - Typed dictionaries in `lib/i18n/`. There is no i18n library.
-- Home (hero, about, stack), projects (`lib/projects.ts`) and contact pages.
+- "Console & cartridges" design: a classic (light) and a modern (dark) theme, switched from the header. The choice is saved in `localStorage`; the default follows `prefers-color-scheme`. An inline script in `<head>` applies it before the first paint (`lib/theme.ts`).
+- Home with an interactive console: picking a project cartridge (classic) or cover (modern) loads it on the screen. Project data, copy and accent colors live in `lib/projects.ts`.
+- Projects and contact pages in the same visual system.
 - A contact form that uses a Server Action and Nodemailer over Gmail SMTP, with server-side validation and a honeypot field.
 - A CGO privacy policy at `/[locale]/cgo/privacy`. It is rendered from `content/legal/cgo/*.md` at build time.
 - Metadata for each locale, with `hreflang` alternates, OpenGraph, `sitemap.xml` and `robots.txt`.

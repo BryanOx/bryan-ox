@@ -28,7 +28,7 @@ export default async function CgoPrivacyPage({
 
   return (
     <article
-      className="legal-prose mx-auto max-w-3xl py-16 sm:py-20"
+      className="legal-prose max-w-[72ch] pt-10 sm:pt-14"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

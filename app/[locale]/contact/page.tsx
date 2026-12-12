@@ -28,23 +28,26 @@ export default async function ContactPage({
   const dict = getDictionary(locale);
 
   return (
-    <div className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr]">
-      <div className="animate-fade-up">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+    <div className="grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <h1 className="font-display text-[clamp(3rem,8vw,5.5rem)] font-black leading-[0.9] text-foreground">
           {dict.contact.heading}
         </h1>
-        <p className="mt-4 text-lg text-muted">{dict.contact.intro}</p>
+        <p className="mt-5 max-w-[45ch] text-lg leading-relaxed text-muted">
+          {dict.contact.intro}
+        </p>
         <a
           href={site.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+          className="mt-8 inline-flex min-h-11 items-center gap-2 font-pixel text-sm text-foreground decoration-2 underline-offset-4 hover:underline"
         >
           <GitHubIcon className="size-4" />
           github.com/{site.githubHandle}
+          <span className="sr-only"> ({dict.projects.opensInNewTab})</span>
         </a>
       </div>
-      <div className="relative animate-fade-up [animation-delay:100ms]">
+      <div className="relative rounded-[20px] bg-panel p-5 sm:p-8">
         <ContactForm labels={dict.contact} />
       </div>
     </div>

@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/project-card";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { projects, toProjectView } from "@/lib/projects";
 import { localizedAlternates } from "@/lib/seo";
-import { projects } from "@/lib/projects";
 
 export async function generateMetadata({
   params,
@@ -27,19 +27,18 @@ export default async function ProjectsPage({
   const dict = getDictionary(locale);
 
   return (
-    <div className="py-16 sm:py-24">
-      <h1 className="animate-fade-up text-3xl font-semibold tracking-tight sm:text-5xl">
+    <div className="pt-10 sm:pt-14">
+      <h1 className="font-display text-[clamp(3rem,8vw,5.5rem)] font-black leading-[0.9] text-foreground">
         {dict.projects.heading}
       </h1>
-      <p className="mt-4 max-w-2xl animate-fade-up text-lg text-muted [animation-delay:80ms]">
+      <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">
         {dict.projects.intro}
       </p>
-      <ul className="mt-12 grid animate-fade-up gap-5 [animation-delay:160ms] md:grid-cols-2">
+      <ul className="mt-12 grid gap-5 lg:grid-cols-2">
         {projects.map((project) => (
           <li key={project.slug}>
             <ProjectCard
-              project={project}
-              locale={locale}
+              project={toProjectView(project, locale, dict.projects.links)}
               labels={dict.projects}
             />
           </li>

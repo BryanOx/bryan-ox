@@ -1,82 +1,66 @@
-import Link from "next/link";
-import type { Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/types";
-import { resolveProjectHref, type Project } from "@/lib/projects";
-import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
+import type { CSSProperties } from "react";
+import type { ProjectView } from "@/lib/projects";
+import { ProjectIcon } from "./project-icon";
+import { ProjectLinks } from "./project-links";
 
-interface ProjectCardProps {
-  project: Project;
-  locale: Locale;
-  labels: Dictionary["projects"];
+interface ProjectCardLabels {
+  tagsLabel: string;
+  opensInNewTab: string;
 }
 
-export function ProjectCard({ project, locale, labels }: ProjectCardProps) {
-  const badges = [
-    project.type === "client" ? labels.clientWork : null,
-    project.status === "comingSoon" ? labels.comingSoon : null,
-  ].filter((badge): badge is string => badge !== null);
+interface ProjectCardProps {
+  project: ProjectView;
+  labels: ProjectCardLabels;
+}
+
+/**
+ * A project with its full details. The cover reuses the home shelf visuals:
+ * a cartridge in the classic theme and a digital cover in the modern theme.
+ * The `kind` line already says "client work" or "coming soon" when relevant.
+ */
+export function ProjectCard({ project, labels }: ProjectCardProps) {
+  const colors = {
+    "--sel": project.color,
+    "--sel-ink": project.ink,
+  } as CSSProperties;
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_8px_40px_-12px] hover:shadow-accent/20">
-      <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-lg font-semibold tracking-tight text-foreground">
-          {project.name}
-        </h3>
-        {badges.map((badge) => (
-          <span
-            key={badge}
-            className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent"
-          >
-            {badge}
+    <article className="flex h-full flex-col gap-6 rounded-[20px] bg-panel p-5 sm:flex-row sm:p-6">
+      <div aria-hidden="true" className="shrink-0" style={colors}>
+        <div
+          className="cart cart-static modern:hidden"
+          data-coming-soon={project.comingSoon || undefined}
+        >
+          <span className="cart-label">
+            <ProjectIcon name={project.icon} strokeWidth={2.5} className="size-[34px]" />
+            <span className="cart-name">{project.name}</span>
           </span>
-        ))}
+        </div>
+        <div className="tile tile-static hidden modern:block">
+          <ProjectIcon name={project.icon} className="tile-art" />
+          <span className="tile-name">{project.name}</span>
+        </div>
       </div>
 
-      <p className="mt-3 flex-1 leading-relaxed text-muted">
-        {project.summary[locale]}
-      </p>
-
-      <ul className="mt-4 flex flex-wrap gap-2" aria-label={labels.tagsLabel}>
-        {project.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-full bg-surface-2 px-2.5 py-0.5 font-mono text-xs text-muted"
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-6 flex flex-wrap gap-3">
-        {project.links.map((link) => {
-          const href = resolveProjectHref(link, locale);
-          const label = labels.links[link.kind];
-          const className = link.primary
-            ? "inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
-            : "inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent/60";
-
-          if (href.startsWith("/")) {
-            return (
-              <Link key={link.kind} href={href} className={className}>
-                {label}
-                <ArrowRightIcon className="size-3.5" />
-              </Link>
-            );
-          }
-          return (
-            <a
-              key={link.kind}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={className}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <p className="font-pixel text-xs text-muted">{project.kind}</p>
+        <h2 className="mt-2 font-display text-4xl font-black leading-none text-foreground">
+          {project.name}
+        </h2>
+        <p className="mt-3 flex-1 leading-relaxed text-muted">{project.summary}</p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label={labels.tagsLabel}>
+          {project.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-md bg-chip px-2.5 py-1 font-pixel text-[11px] text-foreground"
             >
-              {label}
-              <ArrowUpRightIcon className="size-3.5" />
-              <span className="sr-only"> ({labels.opensInNewTab})</span>
-            </a>
-          );
-        })}
+              {tag}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5">
+          <ProjectLinks links={project.links} opensInNewTab={labels.opensInNewTab} />
+        </div>
       </div>
     </article>
   );
