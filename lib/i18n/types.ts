@@ -57,6 +57,10 @@ export interface Dictionary {
     submitting: string;
     success: { title: string; description: string };
   };
+  cgoPrivacy: {
+    title: string;
+    description: string;
+  };
   footer: {
     builtWith: string;
     github: string;

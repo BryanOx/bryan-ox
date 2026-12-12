@@ -27,14 +27,14 @@ Old site stopped working after Heroku dropped its free tier and its content is o
 
 ## Open items
 
-- CGO privacy placeholders `<developer name>` / `<support email>` must be filled before publishing (pending user decision on public support email).
+- None for legal pages: owner approved `<developer name>` -> Bryan Oxley and `<support email>` -> bryanoxley1999@gmail.com.
 
 ## Tasks
 
 - [x] T1 i18n foundation, layout, design system, home page (hero/about/stack)
 - [x] T2 Projects section with data module
 - [x] T3 Contact form (Server Action + Nodemailer/Gmail SMTP)
-- [ ] T4 CGO privacy pages (es/en)
+- [x] T4 CGO privacy pages (es/en)
 - [ ] T5 SEO metadata, sitemap/robots, README + `.env.example`
 
 ## Route declaration
@@ -55,3 +55,4 @@ Forecast ~1200 authored lines (> 400). Strategy: ask-on-risk; chain strategy ask
 - T1: `npm run lint` clean; `npm run build` OK (routes /es, /en prerendered static; Proxy active). Root layout in `app/[locale]`, `generateStaticParams` required by Cache Components; `experimental.globalNotFound` + `app/global-not-found.tsx` for unmatched URLs.
 - T2: lint clean; build OK (/es/projects, /en/projects static). Data in `lib/projects.ts` (localized summaries, no invented metrics). CGO card links to `/[locale]/cgo/privacy`, delivered in T4.
 - T3: lint clean; build OK with no env vars (/es/contact, /en/contact static). Server Action returns error codes rendered by `useActionState` client form; honeypot `website`; missing SMTP env -> localized "unavailable" message, logs never include credentials or message body.
+- T4: lint clean; build OK (/es/cgo/privacy, /en/cgo/privacy static). Policies copied to `content/legal/cgo/`, placeholders replaced per owner decision; rendered with `marked` inside a `'use cache'` loader; prerendered HTML has 3 tables and mailto links, no placeholders left.

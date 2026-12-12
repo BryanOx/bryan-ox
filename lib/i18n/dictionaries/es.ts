@@ -85,6 +85,11 @@ export const es = {
       description: "Gracias por escribir. Te responderé lo antes posible.",
     },
   },
+  cgoPrivacy: {
+    title: "Política de privacidad de CGO",
+    description:
+      "Política de privacidad de Classic Games Online (CGO): qué información maneja la app, por qué y qué opciones tienes.",
+  },
   footer: {
     builtWith: "Hecho con Next.js y Tailwind CSS.",
     github: "GitHub",
