@@ -5,9 +5,7 @@ export interface Dictionary {
   };
   skipToContent: string;
   nav: {
-    label: string;
     home: string;
-    contact: string;
     /** Link back to the home page from standalone pages. */
     backHome: string;
   };

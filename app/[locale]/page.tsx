@@ -36,7 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           opensInNewTab: dict.projects.opensInNewTab,
         }}
       >
-        <h1 className="font-display text-[clamp(3.25rem,9vw,5.75rem)] font-black leading-[0.9] text-foreground">
+        <h1 className="font-display text-[clamp(3.25rem,9vw,5.75rem)] font-black leading-none text-foreground">
           {dict.hero.title}
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted">

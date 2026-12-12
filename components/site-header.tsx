@@ -23,15 +23,6 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           BRYAN OXLEY
         </Link>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <nav aria-label={dict.nav.label}>
-            {/* A plain anchor: on the home page it only scrolls. */}
-            <a
-              href={`/${locale}#contact`}
-              className="inline-flex min-h-11 items-center text-base text-foreground decoration-2 underline-offset-[6px] hover:underline"
-            >
-              {dict.nav.contact}
-            </a>
-          </nav>
           <LanguageSwitcher
             currentLocale={locale}
             label={dict.languageSwitcher.label}

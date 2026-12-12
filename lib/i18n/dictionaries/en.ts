@@ -8,9 +8,7 @@ export const en = {
   },
   skipToContent: "Skip to content",
   nav: {
-    label: "Main navigation",
     home: "Home",
-    contact: "Contact",
     backHome: "Back to home",
   },
   languageSwitcher: {

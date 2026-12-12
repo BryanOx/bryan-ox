@@ -118,6 +118,10 @@
     --x: 170;
   }
 }
+/* The modern console has no cartridge slot and ends with its slim box. */
+[data-theme="modern"] .console-stage {
+  height: calc(var(--u) * (480 + var(--x)));
+}
 
 .console-classic,
 .console-modern {
