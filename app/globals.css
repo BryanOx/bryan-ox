@@ -112,29 +112,431 @@
   }
 }
 
-@utility text-gradient {
-  background-image: linear-gradient(
-    120deg,
-    var(--color-accent),
-    var(--color-accent-2)
-  );
-  background-clip: text;
-  color: transparent;
+@layer components {
+/*
+ * Home console. The stage is a size container; every measurement inside is
+ * expressed in `--u`, 1/540 of the stage width (the mockup's design width),
+ * so the whole console scales down on narrow screens.
+ */
+.console-stage {
+  --u: calc(100cqw / 540);
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 540 / 560;
+  margin-inline: auto;
 }
 
-/* Soft radial glow used behind the hero. */
-@utility bg-glow {
-  background-image:
-    radial-gradient(
-      60% 50% at 20% 0%,
-      color-mix(in oklab, var(--color-accent) 16%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      50% 40% at 85% 10%,
-      color-mix(in oklab, var(--color-accent-2) 12%, transparent),
-      transparent 70%
-    );
+.console-classic,
+.console-modern {
+  position: absolute;
+  inset: 0;
+}
+
+/* Classic console. */
+.cc-slot {
+  position: absolute;
+  left: calc(var(--u) * 150);
+  top: 0;
+  width: calc(var(--u) * 240);
+  height: calc(var(--u) * 46);
+  border-radius: calc(var(--u) * 8) calc(var(--u) * 8) 0 0;
+  background: #2a2a30;
+}
+.cc-inserted {
+  position: absolute;
+  left: calc(var(--u) * 170);
+  top: calc(var(--u) * 10);
+  width: calc(var(--u) * 200);
+  height: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 6) calc(var(--u) * 6) 0 0;
+  background: var(--sel);
+  animation: cart-insert 0.35s ease-out backwards;
+}
+.cc-body {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 40);
+  width: 100%;
+  height: calc(var(--u) * 520);
+  border-radius: calc(var(--u) * 28) calc(var(--u) * 28) calc(var(--u) * 64)
+    calc(var(--u) * 28);
+  background: #e6e4e0;
+  box-shadow:
+    inset 0 calc(var(--u) * -10) 0 #bdbab4,
+    0 24px 40px rgb(22 22 26 / 0.25);
+}
+.cc-bezel {
+  position: absolute;
+  left: calc(var(--u) * 36);
+  top: calc(var(--u) * 36);
+  width: calc(var(--u) * 468);
+  height: calc(var(--u) * 300);
+  padding: calc(var(--u) * 18);
+  border-radius: calc(var(--u) * 14);
+  background: #26262c;
+}
+.cc-screen {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  height: 100%;
+  overflow: hidden;
+  padding: calc(var(--u) * 22) calc(var(--u) * 24);
+  border-radius: calc(var(--u) * 6);
+  background: #1b2a4a;
+  color: #e8f0ff;
+  animation: screen-boot 0.7s steps(6) backwards;
+}
+.cc-kind {
+  font: 400 max(10px, calc(var(--u) * 13)) / 1.2 var(--font-pixel);
+  color: #ffd400;
+}
+.cc-name {
+  font: 400 max(18px, calc(var(--u) * 30)) / 1 var(--font-pixel);
+}
+.cc-desc {
+  font-size: max(12px, calc(var(--u) * 16));
+  line-height: 1.5;
+  color: #c9d6f2;
+}
+.cc-dpad {
+  position: absolute;
+  left: calc(var(--u) * 56);
+  top: calc(var(--u) * 372);
+  width: calc(var(--u) * 104);
+  height: calc(var(--u) * 104);
+  fill: #2a2a30;
+}
+.cc-btn {
+  position: absolute;
+  width: calc(var(--u) * 52);
+  height: calc(var(--u) * 52);
+  border-radius: 50%;
+}
+.cc-btn-a {
+  left: calc(var(--u) * 380);
+  top: calc(var(--u) * 400);
+  background: #ff5a1f;
+  box-shadow: inset 0 calc(var(--u) * -4) 0 #c4400f;
+}
+.cc-btn-b {
+  left: calc(var(--u) * 444);
+  top: calc(var(--u) * 372);
+  background: #2e5bff;
+  box-shadow: inset 0 calc(var(--u) * -4) 0 #1f3fbf;
+}
+.cc-sticker {
+  position: absolute;
+  color: #16161a;
+  line-height: 1;
+}
+.cc-sticker-ts {
+  left: calc(var(--u) * 204);
+  top: calc(var(--u) * 420);
+  padding: calc(var(--u) * 10) calc(var(--u) * 16);
+  border-radius: 999px;
+  background: #ffd400;
+  font: 900 calc(var(--u) * 22) / 1 var(--font-display);
+  transform: rotate(-8deg);
+}
+.cc-sticker-uy {
+  left: calc(var(--u) * 250);
+  top: calc(var(--u) * 356);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 58);
+  height: calc(var(--u) * 58);
+  border-radius: 50%;
+  background: #3ddc97;
+  font: 400 calc(var(--u) * 16) / 1 var(--font-pixel);
+  transform: rotate(10deg);
+}
+.cc-sticker-code {
+  left: calc(var(--u) * 300);
+  top: calc(var(--u) * 450);
+  padding: calc(var(--u) * 6) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 6);
+  background: #16161a;
+  color: #ffffff;
+  font: 400 calc(var(--u) * 14) / 1 var(--font-pixel);
+  transform: rotate(4deg);
+}
+
+/* Modern console. */
+.mc-screen {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 30);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14);
+  width: 100%;
+  height: calc(var(--u) * 330);
+  padding: calc(var(--u) * 28) calc(var(--u) * 32);
+  border-radius: calc(var(--u) * 20);
+  background: #000000;
+  box-shadow:
+    0 0 0 1px #2c2f3a,
+    0 30px 60px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+.mc-topbar {
+  display: flex;
+  justify-content: space-between;
+  font-size: max(11px, calc(var(--u) * 13));
+  color: #8c93a1;
+}
+.mc-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 10);
+  animation: console-in 0.6s ease backwards;
+}
+.mc-bar {
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 6);
+  border-radius: 3px;
+  background: var(--sel);
+}
+.mc-kind {
+  font-size: max(11px, calc(var(--u) * 14));
+  font-weight: 600;
+  color: #a3a9b6;
+}
+.mc-name {
+  font-size: max(22px, calc(var(--u) * 40));
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+}
+.mc-desc {
+  font-size: max(12px, calc(var(--u) * 16));
+  line-height: 1.5;
+  color: #c3c8d2;
+}
+.mc-stand {
+  position: absolute;
+  left: calc(var(--u) * 150);
+  top: calc(var(--u) * 360);
+  width: calc(var(--u) * 240);
+  height: calc(var(--u) * 28);
+  background: #16181e;
+}
+.mc-box {
+  position: absolute;
+  left: calc(var(--u) * 40);
+  top: calc(var(--u) * 396);
+  width: calc(var(--u) * 460);
+  height: calc(var(--u) * 72);
+  border-radius: calc(var(--u) * 18);
+  background: #1a1c23;
+  box-shadow:
+    0 0 0 1px #2c2f3a,
+    0 20px 40px rgb(0 0 0 / 0.45);
+}
+.mc-led {
+  position: absolute;
+  left: calc(var(--u) * 28);
+  right: calc(var(--u) * 120);
+  top: calc(var(--u) * 34);
+  height: calc(var(--u) * 4);
+  border-radius: 2px;
+  background: var(--sel);
+  box-shadow: 0 0 16px var(--sel);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.mc-power {
+  position: absolute;
+  right: calc(var(--u) * 28);
+  top: calc(var(--u) * 24);
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  fill: none;
+  stroke: #8c93a1;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/*
+ * Project shelf. Phones scroll it horizontally; wide screens wrap it. The top
+ * padding leaves room for a lifted cartridge.
+ */
+.shelf {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  margin-inline: -4px;
+  padding: 36px 4px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  @media (width >= 64rem) {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  & > li {
+    scroll-snap-align: start;
+  }
+}
+
+.cart {
+  display: flex;
+  flex-direction: column;
+  width: 156px;
+  height: 178px;
+  padding: 10px;
+  border-radius: 10px 10px 4px 4px;
+  background: #3a3a42;
+  box-shadow:
+    inset 0 -6px 0 #2a2a30,
+    0 10px 18px rgb(22 22 26 / 0.25);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-14px) rotate(-2deg);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  /* The selected cartridge is "in the console": lifted, without a shadow. */
+  &[aria-pressed="true"] {
+    transform: translateY(-26px);
+    box-shadow: inset 0 -6px 0 #2a2a30;
+  }
+  @media (width < 40rem) {
+    width: 124px;
+    height: 150px;
+  }
+}
+.cart-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--sel);
+  color: var(--sel-ink);
+}
+.cart[data-coming-soon] .cart-label {
+  padding: 10px;
+  border: 2px dashed #6a6a72;
+  background: #e6e4e0;
+  color: #16161a;
+}
+.cart-name {
+  font: 900 20px / 1 var(--font-display);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 164px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sel);
+  color: var(--sel-ink);
+  box-shadow:
+    0 0 0 1px #2c2f3a,
+    0 16px 30px rgb(0 0 0 / 0.4);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.04);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  &[aria-pressed="true"] {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 0 3px #ffffff,
+      0 0 36px rgb(255 255 255 / 0.25);
+  }
+  @media (width < 40rem) {
+    width: 132px;
+    height: 180px;
+  }
+}
+.tile-art {
+  position: absolute;
+  right: -26px;
+  top: 18px;
+  width: 150px;
+  height: 150px;
+}
+.tile-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14px;
+  background: rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@keyframes console-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes screen-boot {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes cart-insert {
+  from {
+    transform: translateY(calc(var(--u) * -24));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-inserted,
+  .cc-screen,
+  .mc-content {
+    animation: none;
+  }
+  .cart,
+  .tile,
+  .mc-led {
+    transition: none;
+  }
+  .cart:hover,
+  .cart:focus-visible {
+    transform: none;
+  }
+  .cart[aria-pressed="true"] {
+    transform: translateY(-26px);
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    transform: none;
+  }
+  .tile[aria-pressed="true"] {
+    transform: scale(1.08);
+  }
+}
+
 }
 
 /* Long-form legal documents rendered from markdown. */

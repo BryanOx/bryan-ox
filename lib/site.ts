@@ -16,3 +16,15 @@ export const site = {
   githubUrl: "https://github.com/BryanOx",
   githubHandle: "BryanOx",
 } as const;
+
+/** Technologies shown as chips in the hero; the first one is highlighted. */
+export const stack = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "React Native",
+  "Node.js",
+  "Python",
+  "Go",
+  "Godot",
+] as const;

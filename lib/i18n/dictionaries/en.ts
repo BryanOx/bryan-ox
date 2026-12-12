@@ -24,30 +24,24 @@ export const en = {
     modernJoke: "Dark mode: for people who never blew on a cartridge.",
   },
   hero: {
-    eyebrow: "Fullstack developer · Uruguay",
-    greeting: "Hi, I'm Bryan Oxley.",
-    title: "I build web and mobile products, from idea to production.",
-    intro:
-      "I work with TypeScript across the whole stack — Node.js, React, Next.js and React Native — backed by a strong Python foundation. I care about clear code, polished interfaces, and shipping things people actually use.",
-    primaryCta: "See projects",
-    secondaryCta: "GitHub",
+    title: "End-to-end software, from Uruguay.",
+    role: "Fullstack developer.",
+    stackLabel: "Stack",
+    contactCta: "Get in touch",
+    githubCta: "GitHub",
+  },
+  console: {
+    shelfLabel: "Projects",
+    classicNow: "In the console:",
+    modernNow: "Running:",
+    library: "Library",
+    soon: "soon",
   },
   about: {
     heading: "About me",
     paragraphs: [
       "I'm a fullstack developer based in Uruguay. I started out with Python and today I mostly work with TypeScript: Node.js on the backend, React and Next.js on the frontend, and React Native for mobile.",
       "I get involved in the whole cycle: solution design, data modeling, APIs, UI and deployment. Besides my own products, I build for clients, such as online stores developed end to end.",
-    ],
-  },
-  stack: {
-    heading: "Stack",
-    intro: "The tools I work with every day.",
-    groups: [
-      { title: "Languages", items: ["TypeScript", "JavaScript", "Python"] },
-      { title: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
-      { title: "Mobile", items: ["React Native"] },
-      { title: "Backend", items: ["Node.js", "Django", "REST APIs"] },
-      { title: "Tooling", items: ["Git", "Vercel", "Godot"] },
     ],
   },
   projects: {

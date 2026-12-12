@@ -22,21 +22,27 @@ export interface Dictionary {
     modernJoke: string;
   };
   hero: {
-    eyebrow: string;
-    greeting: string;
     title: string;
-    intro: string;
-    primaryCta: string;
-    secondaryCta: string;
+    role: string;
+    stackLabel: string;
+    contactCta: string;
+    githubCta: string;
+  };
+  console: {
+    /** Accessible name of the cartridge / cover list. */
+    shelfLabel: string;
+    /** "Now playing" label in the classic theme. */
+    classicNow: string;
+    /** "Now playing" label in the modern theme. */
+    modernNow: string;
+    /** Header of the modern console's screen. */
+    library: string;
+    /** Short suffix on the cover of an unreleased project. */
+    soon: string;
   };
   about: {
     heading: string;
     paragraphs: string[];
-  };
-  stack: {
-    heading: string;
-    intro: string;
-    groups: { title: string; items: string[] }[];
   };
   projects: {
     heading: string;

@@ -138,3 +138,55 @@ export const projects: Project[] = [
 export function resolveProjectHref(link: ProjectLink, locale: Locale) {
   return link.href.startsWith("/") ? `/${locale}${link.href}` : link.href;
 }
+
+/** A project link ready to render: localized label and resolved URL. */
+export interface ProjectLinkView {
+  href: string;
+  label: string;
+  primary: boolean;
+  /** External links open in a new tab; internal ones use client navigation. */
+  external: boolean;
+}
+
+/** Serializable, localized project data for (client) components. */
+export interface ProjectView {
+  slug: string;
+  name: string;
+  kind: string;
+  summary: string;
+  tags: string[];
+  color: string;
+  ink: string;
+  icon: ProjectIcon;
+  clientWork: boolean;
+  comingSoon: boolean;
+  links: ProjectLinkView[];
+}
+
+export function toProjectView(
+  project: Project,
+  locale: Locale,
+  linkLabels: Record<ProjectLinkKind, string>,
+): ProjectView {
+  return {
+    slug: project.slug,
+    name: project.name,
+    kind: project.kind[locale],
+    summary: project.summary[locale],
+    tags: project.tags,
+    color: project.color,
+    ink: project.ink,
+    icon: project.icon,
+    clientWork: project.type === "client",
+    comingSoon: project.status === "comingSoon",
+    links: project.links.map((link) => {
+      const href = resolveProjectHref(link, locale);
+      return {
+        href,
+        label: linkLabels[link.kind],
+        primary: link.primary ?? false,
+        external: !href.startsWith("/"),
+      };
+    }),
+  };
+}
