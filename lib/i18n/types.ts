@@ -41,6 +41,7 @@ export interface Dictionary {
       googlePlay: string;
       website: string;
       visit: string;
+      store: string;
       privacy: string;
     };
   };

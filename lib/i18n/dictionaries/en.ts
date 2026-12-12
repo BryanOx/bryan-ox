@@ -53,8 +53,9 @@ export const en = {
     opensInNewTab: "opens in a new tab",
     links: {
       googlePlay: "Google Play",
-      website: "Website",
+      website: "Web version",
       visit: "Visit",
+      store: "Visit the store",
       privacy: "Privacy policy",
     },
   },

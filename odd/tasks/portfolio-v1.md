@@ -37,6 +37,12 @@ Old site stopped working after Heroku dropped its free tier and its content is o
 - [x] T3 Contact form (Server Action + Nodemailer/Gmail SMTP)
 - [x] T4 CGO privacy pages (es/en)
 - [x] T5 SEO metadata, sitemap/robots, README + `.env.example`
+- [x] T6 Content fixes: PreviApp = cocktail recipes app (Android primary), Scheduler UY = online booking for barbershops/professionals, KH Growshop URL -> `https://www.kushazegrowshop.com` (site currently returns 502/503)
+- [ ] T7 Design system "Console & cartridges": tokens for classic (light) and modern (dark) themes, fonts (Big Shoulders Display, Silkscreen, Instrument Sans), theme switch with persisted choice, no flash, joke copy es/en
+- [ ] T8 Home hero: stack chips + interactive console (retro console in light, modern console in dark) with project cartridges / digital covers that load the selected project on screen
+- [ ] T9 Restyle projects, contact, CGO privacy, not-found pages to the new system; reduced motion + a11y pass
+
+Design reference (approved by owner 2026-12-12): canvas artboard "Consola y cartuchos" — local copy `/tmp/claude-1000/s/705000690461/scratchpad/canvas/project/Cartuchos.dc.html`.
 
 ## Route declaration
 
@@ -58,4 +64,5 @@ Forecast ~1200 authored lines (> 400). Strategy: ask-on-risk; chain strategy ask
 - T3: lint clean; build OK with no env vars (/es/contact, /en/contact static). Server Action returns error codes rendered by `useActionState` client form; honeypot `website`; missing SMTP env -> localized "unavailable" message, logs never include credentials or message body.
 - T4: lint clean; build OK (/es/cgo/privacy, /en/cgo/privacy static). Policies copied to `content/legal/cgo/`, placeholders replaced per owner decision; rendered with `marked` inside a `'use cache'` loader; prerendered HTML has 3 tables and mailto links, no placeholders left.
 - T5: lint clean; build OK (all pages + /robots.txt, /sitemap.xml static). `next start` smoke test: `/` -> 307 /en (Accept-Language en) or /es (es/fr/none); /es,/en,/es/projects,/en/contact,/es/cgo/privacy -> 200; /en/nope -> 404; canonical + hreflang es/en/x-default + og:locale present.
+- T6: lint clean; build OK (all locale routes still prerendered static). `lib/projects.ts` gains `kind`, `color`, `ink`, `icon` per project (accent colors from the approved mockup); copy rewritten per owner (PreviApp cocktails, Scheduler UY bookings, PrintCost 3D FDM costs in UYU, KH -> kushazegrowshop.com, CGO card games in Godot). New `store` link label.
 - Commits: T1 c250524, T2 96491b6, T3 d90eb14, T4 5c31a58, T5 a82b890 (branch `feat/portfolio-v1`, not pushed).
