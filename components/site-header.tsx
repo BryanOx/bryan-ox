@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
 import { LanguageSwitcher } from "./language-switcher";
-import { NavLinks, type NavItem } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 interface SiteHeaderProps {
@@ -13,11 +12,6 @@ interface SiteHeaderProps {
 const jokeId = "theme-joke";
 
 export function SiteHeader({ locale, dict }: SiteHeaderProps) {
-  const items: NavItem[] = [
-    { href: `/${locale}/projects`, label: dict.nav.projects },
-    { href: `/${locale}/contact`, label: dict.nav.contact },
-  ];
-
   return (
     <header className="mx-auto w-full max-w-[1200px] px-5 pt-6 sm:px-8 sm:pt-7">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
@@ -30,7 +24,13 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
         </Link>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <nav aria-label={dict.nav.label}>
-            <NavLinks items={items} />
+            {/* A plain anchor: on the home page it only scrolls. */}
+            <a
+              href={`/${locale}#contact`}
+              className="inline-flex min-h-11 items-center text-base text-foreground decoration-2 underline-offset-[6px] hover:underline"
+            >
+              {dict.nav.contact}
+            </a>
           </nav>
           <LanguageSwitcher
             currentLocale={locale}

@@ -7,8 +7,9 @@ export interface Dictionary {
   nav: {
     label: string;
     home: string;
-    projects: string;
     contact: string;
+    /** Link back to the home page from standalone pages. */
+    backHome: string;
   };
   languageSwitcher: {
     label: string;
@@ -31,25 +32,15 @@ export interface Dictionary {
   console: {
     /** Accessible name of the cartridge / cover list. */
     shelfLabel: string;
-    /** "Now playing" label in the classic theme. */
-    classicNow: string;
-    /** "Now playing" label in the modern theme. */
-    modernNow: string;
     /** Header of the modern console's screen. */
     library: string;
     /** Short suffix on the cover of an unreleased project. */
     soon: string;
-  };
-  about: {
-    heading: string;
-    paragraphs: string[];
+    /** Accessible name of the link list on the console screen. */
+    linksLabel: string;
   };
   projects: {
-    heading: string;
-    intro: string;
-    clientWork: string;
     comingSoon: string;
-    tagsLabel: string;
     opensInNewTab: string;
     links: {
       googlePlay: string;

@@ -10,8 +10,8 @@ export const en = {
   nav: {
     label: "Main navigation",
     home: "Home",
-    projects: "Projects",
     contact: "Contact",
+    backHome: "Back to home",
   },
   languageSwitcher: {
     label: "Language",
@@ -32,25 +32,12 @@ export const en = {
   },
   console: {
     shelfLabel: "Projects",
-    classicNow: "In the console:",
-    modernNow: "Running:",
     library: "Library",
     soon: "soon",
-  },
-  about: {
-    heading: "About me",
-    paragraphs: [
-      "I'm a fullstack developer based in Uruguay. I started out with Python and today I mostly work with TypeScript: Node.js on the backend, React and Next.js on the frontend, and React Native for mobile.",
-      "I get involved in the whole cycle: solution design, data modeling, APIs, UI and deployment. Besides my own products, I build for clients, such as online stores developed end to end.",
-    ],
+    linksLabel: "Links",
   },
   projects: {
-    heading: "Projects",
-    intro:
-      "Own products and client work. Some are already in production, others are on their way.",
-    clientWork: "Client work",
     comingSoon: "Coming soon",
-    tagsLabel: "Tags",
     opensInNewTab: "opens in a new tab",
     links: {
       googlePlay: "Google Play",
@@ -63,7 +50,7 @@ export const en = {
   contact: {
     heading: "Contact",
     intro:
-      "Have a project, an offer or a question? Send me a message and I will get back to you soon.",
+      "Have a project or a question? Drop me a line.",
     fields: {
       name: { label: "Name", placeholder: "Your name" },
       email: { label: "Email", placeholder: "you@email.com" },

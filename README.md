@@ -7,10 +7,9 @@ Bilingual (Spanish / English) personal portfolio built with Next.js 16 (App Rout
 - `/es` and `/en` routes under `app/[locale]`. Spanish is the default. Visitors are redirected from `/` by `proxy.ts`, based on their `Accept-Language` header.
 - Typed dictionaries in `lib/i18n/`. There is no i18n library.
 - "Console & cartridges" design: a classic (light) and a modern (dark) theme, switched from the header. The choice is saved in `localStorage`; the default follows `prefers-color-scheme`. An inline script in `<head>` applies it before the first paint (`lib/theme.ts`).
-- Home with an interactive console: picking a project cartridge (classic) or cover (modern) loads it on the screen. Project data, copy and accent colors live in `lib/projects.ts`.
-- Projects and contact pages in the same visual system.
+- A single page per locale: hero, an interactive console and a contact section (`#contact`). Picking a project cartridge (classic) or cover (modern) loads it on the console screen, including its links, without navigating. Project data, copy and accent colors live in `lib/projects.ts`.
 - A contact form that uses a Server Action and Nodemailer over Gmail SMTP, with server-side validation and a honeypot field.
-- A CGO privacy policy at `/[locale]/cgo/privacy`. It is rendered from `content/legal/cgo/*.md` at build time.
+- A CGO privacy policy at `/[locale]/cgo/privacy`, a standalone page because Google Play requires a policy URL. It is rendered from `content/legal/cgo/*.md` at build time.
 - Metadata for each locale, with `hreflang` alternates, OpenGraph, `sitemap.xml` and `robots.txt`.
 
 ## Getting started
@@ -71,14 +70,14 @@ Gmail always sends from the authenticated account. The visitor's address is set 
 
 ```text
 app/
-  [locale]/            # root layout, pages (home, projects, contact, cgo/privacy)
+  [locale]/            # root layout, home page, cgo/privacy
   global-not-found.tsx # 404 for URLs that match no route
   sitemap.ts, robots.ts
-components/            # header, footer, language switcher, cards, contact form
+components/            # header, footer, console, theme and language switches, contact form
 content/legal/cgo/     # privacy policy markdown (en / es)
 lib/
   i18n/                # locale config, Accept-Language negotiation, dictionaries
-  contact/             # validation and Gmail mailer
+  contact/             # Server Action, validation and Gmail mailer
   projects.ts, seo.ts, site.ts, legal.ts
 proxy.ts               # locale redirect (Next.js 16 replacement for middleware)
 ```

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectConsole } from "@/components/console/project-console";
+import { ContactForm } from "@/components/contact-form";
 import { GitHubIcon } from "@/components/icons";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -17,6 +17,7 @@ export async function generateMetadata({
   return { alternates: localizedAlternates(locale, "") };
 }
 
+/** The whole site in one page: hero with the console, then contact. */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
@@ -59,12 +60,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href={`/${locale}/contact`}
+          <a
+            href="#contact"
             className="inline-flex min-h-11 items-center rounded-lg bg-solid px-5 text-[15px] font-semibold text-on-solid hover:opacity-90"
           >
             {dict.hero.contactCta}
-          </Link>
+          </a>
           <a
             href={site.githubUrl}
             target="_blank"
@@ -79,19 +80,23 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </ProjectConsole>
 
       <section
-        aria-labelledby="about-heading"
-        className="grid gap-6 pt-20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="grid scroll-mt-6 gap-8 pt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-12"
       >
-        <h2
-          id="about-heading"
-          className="font-display text-4xl font-black leading-none text-foreground sm:text-5xl"
-        >
-          {dict.about.heading}
-        </h2>
-        <div className="max-w-[65ch] space-y-4 text-lg leading-relaxed text-muted">
-          {dict.about.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div>
+          <h2
+            id="contact-heading"
+            className="font-display text-[clamp(2.75rem,7vw,4.5rem)] font-black leading-[0.9] text-foreground"
+          >
+            {dict.contact.heading}
+          </h2>
+          <p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-muted">
+            {dict.contact.intro}
+          </p>
+        </div>
+        <div className="relative rounded-[20px] bg-panel p-5 sm:p-8">
+          <ContactForm labels={dict.contact} />
         </div>
       </section>
     </>

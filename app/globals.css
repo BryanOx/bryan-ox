@@ -94,18 +94,29 @@
 
 @layer components {
 /*
- * Home console. The stage is a size container; every measurement inside is
- * expressed in `--u`, 1/540 of the stage width (the mockup's design width),
- * so the whole console scales down on narrow screens.
+ * Home console. The frame is a size container; every measurement inside is
+ * expressed in `--u`, 1/540 of the frame width (the mockup's design width),
+ * so the whole console scales down on narrow screens. `--x` is extra screen
+ * height (in `--u`) that makes room for the project links; narrow consoles
+ * get more of it because their text cannot shrink below a readable size.
  */
-.console-stage {
-  --u: calc(100cqw / 540);
+.console-frame {
   container-type: inline-size;
-  position: relative;
   width: 100%;
   max-width: 540px;
-  aspect-ratio: 540 / 560;
   margin-inline: auto;
+}
+.console-stage {
+  --u: calc(100cqw / 540);
+  --x: 30;
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * (560 + var(--x)));
+}
+@container (width < 460px) {
+  .console-stage {
+    --x: 170;
+  }
 }
 
 .console-classic,
@@ -139,7 +150,7 @@
   left: 0;
   top: calc(var(--u) * 40);
   width: 100%;
-  height: calc(var(--u) * 520);
+  height: calc(var(--u) * (520 + var(--x)));
   border-radius: calc(var(--u) * 28) calc(var(--u) * 28) calc(var(--u) * 64)
     calc(var(--u) * 28);
   background: #e6e4e0;
@@ -152,7 +163,7 @@
   left: calc(var(--u) * 36);
   top: calc(var(--u) * 36);
   width: calc(var(--u) * 468);
-  height: calc(var(--u) * 300);
+  height: calc(var(--u) * (300 + var(--x)));
   padding: calc(var(--u) * 18);
   border-radius: calc(var(--u) * 14);
   background: #26262c;
@@ -181,10 +192,60 @@
   line-height: 1.5;
   color: #c9d6f2;
 }
+/*
+ * Classic screen links: pixel buttons. The four 3px shadows draw the edges
+ * and leave the corners notched, like an 8-bit sprite.
+ */
+.cc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: auto;
+  padding: 3px;
+}
+.cc-link {
+  --edge: #e8f0ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #1b2a4a;
+  color: #e8f0ff;
+  font: 400 max(11px, calc(var(--u) * 13)) / 1 var(--font-pixel);
+  box-shadow:
+    0 -3px 0 var(--edge),
+    0 3px 0 var(--edge),
+    -3px 0 0 var(--edge),
+    3px 0 0 var(--edge);
+  &:hover {
+    background: #2a3d66;
+  }
+  &:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 5px;
+    border-radius: 0;
+  }
+}
+.cc-link-primary {
+  --edge: #ffd400;
+  background: #ffd400;
+  color: #16161a;
+  &:hover {
+    --edge: #ffe566;
+    background: #ffe566;
+  }
+}
+.cc-link-icon,
+.mc-link-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
 .cc-dpad {
   position: absolute;
   left: calc(var(--u) * 56);
-  top: calc(var(--u) * 372);
+  top: calc(var(--u) * (372 + var(--x)));
   width: calc(var(--u) * 104);
   height: calc(var(--u) * 104);
   fill: #2a2a30;
@@ -197,13 +258,13 @@
 }
 .cc-btn-a {
   left: calc(var(--u) * 380);
-  top: calc(var(--u) * 400);
+  top: calc(var(--u) * (400 + var(--x)));
   background: #ff5a1f;
   box-shadow: inset 0 calc(var(--u) * -4) 0 #c4400f;
 }
 .cc-btn-b {
   left: calc(var(--u) * 444);
-  top: calc(var(--u) * 372);
+  top: calc(var(--u) * (372 + var(--x)));
   background: #2e5bff;
   box-shadow: inset 0 calc(var(--u) * -4) 0 #1f3fbf;
 }
@@ -213,36 +274,13 @@
   line-height: 1;
 }
 .cc-sticker-ts {
-  left: calc(var(--u) * 204);
-  top: calc(var(--u) * 420);
+  left: calc(var(--u) * 228);
+  top: calc(var(--u) * (404 + var(--x)));
   padding: calc(var(--u) * 10) calc(var(--u) * 16);
   border-radius: 999px;
   background: #ffd400;
   font: 900 calc(var(--u) * 22) / 1 var(--font-display);
   transform: rotate(-8deg);
-}
-.cc-sticker-uy {
-  left: calc(var(--u) * 250);
-  top: calc(var(--u) * 356);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--u) * 58);
-  height: calc(var(--u) * 58);
-  border-radius: 50%;
-  background: #3ddc97;
-  font: 400 calc(var(--u) * 16) / 1 var(--font-pixel);
-  transform: rotate(10deg);
-}
-.cc-sticker-code {
-  left: calc(var(--u) * 300);
-  top: calc(var(--u) * 450);
-  padding: calc(var(--u) * 6) calc(var(--u) * 12);
-  border-radius: calc(var(--u) * 6);
-  background: #16161a;
-  color: #ffffff;
-  font: 400 calc(var(--u) * 14) / 1 var(--font-pixel);
-  transform: rotate(4deg);
 }
 
 /* Modern console. */
@@ -254,7 +292,7 @@
   flex-direction: column;
   gap: calc(var(--u) * 14);
   width: 100%;
-  height: calc(var(--u) * 330);
+  height: calc(var(--u) * (330 + var(--x)));
   padding: calc(var(--u) * 28) calc(var(--u) * 32);
   border-radius: calc(var(--u) * 20);
   background: #000000;
@@ -299,10 +337,46 @@
   line-height: 1.5;
   color: #c3c8d2;
 }
+/* Modern screen links: minimal pill buttons. */
+.mc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: calc(var(--u) * 6);
+}
+.mc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #3a3f4c;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  &:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  &:focus-visible {
+    outline: 2px solid #5ee1ff;
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+}
+.mc-link-primary {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+  &:hover {
+    background: #d9dce3;
+  }
+}
 .mc-stand {
   position: absolute;
   left: calc(var(--u) * 150);
-  top: calc(var(--u) * 360);
+  top: calc(var(--u) * (360 + var(--x)));
   width: calc(var(--u) * 240);
   height: calc(var(--u) * 28);
   background: #16181e;
@@ -310,7 +384,7 @@
 .mc-box {
   position: absolute;
   left: calc(var(--u) * 40);
-  top: calc(var(--u) * 396);
+  top: calc(var(--u) * (396 + var(--x)));
   width: calc(var(--u) * 460);
   height: calc(var(--u) * 72);
   border-radius: calc(var(--u) * 18);
@@ -352,8 +426,10 @@
   display: flex;
   gap: 20px;
   align-items: flex-end;
-  margin-inline: -4px;
-  padding: 36px 4px 12px;
+  /* Inline room keeps a scaled cover from being clipped by the scroller. */
+  margin-inline: -14px;
+  padding: 36px 14px 16px;
+  scroll-padding-inline: 14px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   @media (width >= 64rem) {
@@ -455,15 +531,6 @@
     height: 180px;
   }
 }
-/* Static covers on the projects page: same look, no interaction. */
-.cart-static,
-.tile-static {
-  cursor: default;
-  &:hover {
-    transform: none;
-  }
-}
-
 .tile-art {
   position: absolute;
   right: -26px;

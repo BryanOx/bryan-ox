@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { defaultLocale, locales, type Locale } from "./i18n/config";
 
 /** Locale-less paths of every public page, used by metadata and the sitemap. */
-export const publicPaths = ["", "/projects", "/contact", "/cgo/privacy"] as const;
+export const publicPaths = ["", "/cgo/privacy"] as const;
 
 export type PublicPath = (typeof publicPaths)[number];
 

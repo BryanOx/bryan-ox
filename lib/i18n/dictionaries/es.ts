@@ -10,8 +10,8 @@ export const es = {
   nav: {
     label: "Navegación principal",
     home: "Inicio",
-    projects: "Proyectos",
     contact: "Contacto",
+    backHome: "Volver al inicio",
   },
   languageSwitcher: {
     label: "Idioma",
@@ -31,25 +31,12 @@ export const es = {
   },
   console: {
     shelfLabel: "Proyectos",
-    classicNow: "En la consola:",
-    modernNow: "Ejecutando:",
     library: "Biblioteca",
     soon: "pronto",
-  },
-  about: {
-    heading: "Sobre mí",
-    paragraphs: [
-      "Soy desarrollador fullstack en Uruguay. Empecé con Python y hoy trabajo principalmente con TypeScript, tanto en el backend con Node.js como en el frontend con React y Next.js, y en mobile con React Native.",
-      "Me involucro en todo el ciclo: diseño de la solución, modelo de datos, APIs, interfaz y despliegue. Además de proyectos propios, desarrollo para clientes, como tiendas online construidas de punta a punta.",
-    ],
+    linksLabel: "Enlaces",
   },
   projects: {
-    heading: "Proyectos",
-    intro:
-      "Productos propios y trabajo para clientes. Algunos ya están en producción y otros están en camino.",
-    clientWork: "Trabajo para cliente",
     comingSoon: "Próximamente",
-    tagsLabel: "Etiquetas",
     opensInNewTab: "se abre en una pestaña nueva",
     links: {
       googlePlay: "Google Play",
@@ -62,7 +49,7 @@ export const es = {
   contact: {
     heading: "Contacto",
     intro:
-      "¿Tienes un proyecto, una propuesta o una pregunta? Escríbeme y te respondo a la brevedad.",
+      "¿Tienes un proyecto o una pregunta? Escríbeme.",
     fields: {
       name: { label: "Nombre", placeholder: "Tu nombre" },
       email: { label: "Email", placeholder: "tu@email.com" },

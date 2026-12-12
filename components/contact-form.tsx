@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import {
   submitContact,
   type ContactState,
-} from "@/app/[locale]/contact/actions";
+} from "@/lib/contact/actions";
 import {
   contactLimits,
   type ContactField,
@@ -101,7 +101,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
               {labels.fields[field.name].label}
             </label>
             {field.type === "textarea" ? (
-              <textarea {...common} rows={6} className={`${inputClass} resize-y`} />
+              <textarea {...common} rows={4} className={`${inputClass} resize-y`} />
             ) : (
               <input {...common} type={field.type} autoComplete={field.autoComplete} />
             )}
