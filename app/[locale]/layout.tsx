@@ -41,7 +41,7 @@ export async function generateMetadata({
         .map((l) => localeTags[l].replace("-", "_")),
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: dict.meta.title,
       description: dict.meta.description,
     },

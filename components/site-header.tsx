@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
 import { LanguageSwitcher } from "./language-switcher";
+import { LogoMark } from "./logo-mark";
 import { ThemeToggle } from "./theme-toggle";
 
 interface SiteHeaderProps {
@@ -18,8 +19,9 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
         <Link
           href={`/${locale}`}
           aria-label={`${dict.nav.home}, Bryan Oxley`}
-          className="font-display text-[26px] font-black leading-none tracking-wide text-foreground"
+          className="flex items-center gap-3 font-display text-[26px] font-black leading-none tracking-wide text-foreground"
         >
+          <LogoMark size={32} className="shrink-0" />
           BRYAN OXLEY
         </Link>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
