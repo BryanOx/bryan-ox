@@ -10,7 +10,10 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ locale, dict }: SiteHeaderProps) {
-  const items: NavItem[] = [{ href: `/${locale}`, label: dict.nav.home }];
+  const items: NavItem[] = [
+    { href: `/${locale}`, label: dict.nav.home },
+    { href: `/${locale}/projects`, label: dict.nav.projects },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-md">

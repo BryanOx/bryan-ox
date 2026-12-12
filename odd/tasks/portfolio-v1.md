@@ -32,7 +32,7 @@ Old site stopped working after Heroku dropped its free tier and its content is o
 ## Tasks
 
 - [x] T1 i18n foundation, layout, design system, home page (hero/about/stack)
-- [ ] T2 Projects section with data module
+- [x] T2 Projects section with data module
 - [ ] T3 Contact form (Server Action + Nodemailer/Gmail SMTP)
 - [ ] T4 CGO privacy pages (es/en)
 - [ ] T5 SEO metadata, sitemap/robots, README + `.env.example`
@@ -53,3 +53,4 @@ Forecast ~1200 authored lines (> 400). Strategy: ask-on-risk; chain strategy ask
 
 - RDD: off (global) → ordinary checks only.
 - T1: `npm run lint` clean; `npm run build` OK (routes /es, /en prerendered static; Proxy active). Root layout in `app/[locale]`, `generateStaticParams` required by Cache Components; `experimental.globalNotFound` + `app/global-not-found.tsx` for unmatched URLs.
+- T2: lint clean; build OK (/es/projects, /en/projects static). Data in `lib/projects.ts` (localized summaries, no invented metrics). CGO card links to `/[locale]/cgo/privacy`, delivered in T4.

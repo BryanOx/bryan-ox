@@ -10,6 +10,7 @@ export const es = {
   nav: {
     label: "Navegación principal",
     home: "Inicio",
+    projects: "Proyectos",
   },
   languageSwitcher: {
     label: "Idioma",
@@ -40,6 +41,21 @@ export const es = {
       { title: "Backend", items: ["Node.js", "Django", "APIs REST"] },
       { title: "Herramientas", items: ["Git", "Vercel", "Godot"] },
     ],
+  },
+  projects: {
+    heading: "Proyectos",
+    intro:
+      "Productos propios y trabajo para clientes. Algunos ya están en producción y otros están en camino.",
+    clientWork: "Trabajo para cliente",
+    comingSoon: "Próximamente",
+    tagsLabel: "Etiquetas",
+    opensInNewTab: "se abre en una pestaña nueva",
+    links: {
+      googlePlay: "Google Play",
+      website: "Sitio web",
+      visit: "Visitar",
+      privacy: "Política de privacidad",
+    },
   },
   footer: {
     builtWith: "Hecho con Next.js y Tailwind CSS.",

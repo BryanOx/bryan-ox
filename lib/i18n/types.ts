@@ -7,6 +7,7 @@ export interface Dictionary {
   nav: {
     label: string;
     home: string;
+    projects: string;
   };
   languageSwitcher: {
     label: string;
@@ -27,6 +28,20 @@ export interface Dictionary {
     heading: string;
     intro: string;
     groups: { title: string; items: string[] }[];
+  };
+  projects: {
+    heading: string;
+    intro: string;
+    clientWork: string;
+    comingSoon: string;
+    tagsLabel: string;
+    opensInNewTab: string;
+    links: {
+      googlePlay: string;
+      website: string;
+      visit: string;
+      privacy: string;
+    };
   };
   footer: {
     builtWith: string;

@@ -1,5 +1,10 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRightIcon, GitHubIcon } from "@/components/icons";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  GitHubIcon,
+} from "@/components/icons";
 import { Section } from "@/components/section";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -31,6 +36,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           {dict.hero.intro}
         </p>
         <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:240ms]">
+          <Link
+            href={`/${locale}/projects`}
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+          >
+            {dict.hero.primaryCta}
+            <ArrowRightIcon className="size-4" />
+          </Link>
           <a
             href={site.githubUrl}
             target="_blank"
