@@ -13,6 +13,14 @@ export interface Dictionary {
   languageSwitcher: {
     label: string;
   };
+  theme: {
+    /** Name of the light theme, shown on the switch while it is active. */
+    classic: string;
+    /** Name of the dark theme; also the switch's accessible name. */
+    modern: string;
+    classicJoke: string;
+    modernJoke: string;
+  };
   hero: {
     eyebrow: string;
     greeting: string;

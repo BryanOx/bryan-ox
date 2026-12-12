@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Fragment } from "react";
 import { locales, localeLabels, type Locale } from "@/lib/i18n/config";
 
 interface LanguageSwitcherProps {
@@ -21,27 +22,32 @@ export function LanguageSwitcher({ currentLocale, label }: LanguageSwitcherProps
 
   return (
     <nav aria-label={label}>
-      <ul className="flex items-center gap-1 rounded-full border border-border bg-surface p-1 text-xs font-medium">
-        {locales.map((locale) => {
+      <ul className="flex items-center gap-1.5 text-base">
+        {locales.map((locale, index) => {
           const active = locale === currentLocale;
           return (
-            <li key={locale}>
-              <Link
-                href={pathForLocale(pathname, locale)}
-                hrefLang={locale}
-                lang={locale}
-                aria-current={active ? "true" : undefined}
-                title={localeLabels[locale]}
-                className={`block rounded-full px-2.5 py-1 uppercase transition-colors ${
-                  active
-                    ? "bg-surface-2 text-foreground"
-                    : "text-muted hover:text-foreground"
-                }`}
-              >
-                <span className="sr-only">{localeLabels[locale]}</span>
-                <span aria-hidden="true">{locale}</span>
-              </Link>
-            </li>
+            <Fragment key={locale}>
+              {index > 0 ? (
+                <li aria-hidden="true" className="text-muted">
+                  /
+                </li>
+              ) : null}
+              <li>
+                <Link
+                  href={pathForLocale(pathname, locale)}
+                  hrefLang={locale}
+                  lang={locale}
+                  aria-current={active ? "true" : undefined}
+                  title={localeLabels[locale]}
+                  className={`uppercase decoration-2 underline-offset-[6px] hover:underline ${
+                    active ? "font-semibold text-foreground" : "text-muted"
+                  }`}
+                >
+                  <span className="sr-only">{localeLabels[locale]}</span>
+                  <span aria-hidden="true">{locale}</span>
+                </Link>
+              </li>
+            </Fragment>
           );
         })}
       </ul>

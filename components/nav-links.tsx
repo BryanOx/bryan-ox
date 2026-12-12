@@ -13,23 +13,16 @@ export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
 
   return (
-    <ul className="flex items-center gap-1 text-sm">
-      {items.map((item, index) => {
-        // The first item is the locale home: only active on an exact match.
+    <ul className="flex items-center gap-6 text-base">
+      {items.map((item) => {
         const active =
-          index === 0
-            ? pathname === item.href
-            : pathname === item.href || pathname?.startsWith(`${item.href}/`);
+          pathname === item.href || pathname?.startsWith(`${item.href}/`);
         return (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`rounded-full px-3 py-1.5 transition-colors ${
-                active
-                  ? "bg-surface-2 text-foreground"
-                  : "text-muted hover:text-foreground"
-              }`}
+              className="text-foreground decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
             >
               {item.label}
             </Link>

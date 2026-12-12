@@ -16,6 +16,12 @@ export const es = {
   languageSwitcher: {
     label: "Idioma",
   },
+  theme: {
+    classic: "Modo clásico",
+    modern: "Modo nuevo",
+    classicJoke: "Modo claro: ideal si soplabas los cartuchos para que anden.",
+    modernJoke: "Modo oscuro: para los que nunca soplaron un cartucho.",
+  },
   hero: {
     eyebrow: "Desarrollador fullstack · Uruguay",
     greeting: "Hola, soy Bryan Oxley.",

@@ -4,16 +4,16 @@ import { GitHubIcon } from "./icons";
 
 export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="border-t border-border/60">
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:flex-row">
+    <footer className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+      <div className="flex flex-col items-start justify-between gap-3 border-t-2 border-foreground/15 py-8 text-sm text-muted sm:flex-row sm:items-center">
         <p>
-          © {site.name} · {dict.footer.builtWith}
+          © {site.name}. {dict.footer.builtWith}
         </p>
         <a
           href={site.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-2 text-foreground decoration-2 underline-offset-4 hover:underline"
         >
           <GitHubIcon className="size-4" />
           {dict.footer.github}

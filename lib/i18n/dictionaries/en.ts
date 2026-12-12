@@ -16,6 +16,13 @@ export const en = {
   languageSwitcher: {
     label: "Language",
   },
+  theme: {
+    classic: "Classic mode",
+    modern: "New mode",
+    classicJoke:
+      "Light mode: perfect if you used to blow on cartridges to make them work.",
+    modernJoke: "Dark mode: for people who never blew on a cartridge.",
+  },
   hero: {
     eyebrow: "Fullstack developer · Uruguay",
     greeting: "Hi, I'm Bryan Oxley.",

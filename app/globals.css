@@ -1,25 +1,77 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. The site is dark-first: the palette is tuned for a deep
- * background with a teal/sky accent. Tokens are exposed to Tailwind through
- * `@theme` so utilities such as `bg-surface` or `text-muted` work.
+ * "Console & cartridges" design system. Two themes share one set of tokens:
+ * - classic: light concrete grey, retro grey plastic console (default);
+ * - modern: dark, sleek black console.
+ * The active theme is `<html data-theme>`, set before paint by an inline
+ * script (see `lib/theme.ts`). Without JavaScript the classic theme applies.
+ * Every text token keeps at least 4.5:1 contrast on `--bg`, `--panel` and
+ * `--chip` in its theme.
  */
+:root {
+  --bg: #cbc8c2;
+  --ink: #16161a;
+  --muted: #33333a;
+  --panel: #b9b6af;
+  --chip: #e6e4e0;
+  --solid: #16161a;
+  --on-solid: #ffffff;
+  --line: #8f8c86;
+  --accent: #1f3fbf;
+  --focus: #2e5bff;
+  --placeholder: #55555c;
+  --danger: #8f1d16;
+  --success: #175a30;
+  color-scheme: light;
+}
+
+[data-theme="modern"] {
+  --bg: #111217;
+  --ink: #eceef3;
+  --muted: #a3a9b6;
+  --panel: #1a1c23;
+  --chip: #252833;
+  --solid: #eceef3;
+  --on-solid: #111217;
+  --line: #2c2f3a;
+  --accent: #5ee1ff;
+  --focus: #5ee1ff;
+  --placeholder: #8c93a1;
+  --danger: #ff8a80;
+  --success: #5fe3a1;
+  color-scheme: dark;
+}
+
+/* `modern:` styles apply only while the modern (dark) theme is active. */
+@custom-variant modern (&:where([data-theme="modern"], [data-theme="modern"] *));
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-chip: var(--chip);
+  --color-solid: var(--solid);
+  --color-on-solid: var(--on-solid);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-placeholder: var(--placeholder);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  /* Legacy aliases kept so older utilities map onto the new palette. */
+  --color-surface: var(--chip);
+  --color-surface-2: var(--panel);
+  --color-border: var(--line);
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-pixel: var(--font-silkscreen), ui-monospace, monospace;
+  --font-mono: var(--font-silkscreen), ui-monospace, monospace;
+}
+
 @theme {
-  --color-background: #07090d;
-  --color-surface: #0e1218;
-  --color-surface-2: #141a22;
-  --color-border: #1f2732;
-  --color-foreground: #e7ecf2;
-  --color-muted: #94a0b0;
-  --color-accent: #2dd4bf;
-  --color-accent-2: #38bdf8;
-  --color-danger: #f87171;
-  --color-success: #4ade80;
-
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-up {
@@ -36,22 +88,25 @@
 
 @layer base {
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
+    /* Only noticeable when the visitor flips the theme switch. */
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    background-color: color-mix(in oklab, var(--focus) 35%, transparent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
     border-radius: 4px;
   }
